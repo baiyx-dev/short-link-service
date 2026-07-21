@@ -37,3 +37,7 @@ build/
 
 ### Mac OS ###
 .DS_Store
+
+### Local runtime ###
+application-local.properties
+spring-boot.*.log

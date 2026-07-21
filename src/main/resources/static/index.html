@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="一个轻量、快速的本地短链接服务">
+    <title>短链工坊</title>
+    <link rel="stylesheet" href="/app.css">
+</head>
+<body>
+<div class="page-shell">
+    <header class="site-header">
+        <a class="brand" href="/" aria-label="短链工坊首页">
+            <span class="brand-mark">S</span>
+            <span>短链工坊</span>
+        </a>
+        <div class="service-state" id="serviceState">
+            <span class="state-dot"></span>
+            <span>正在连接服务</span>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <p class="eyebrow">SHORTEN · SHARE · TRACK</p>
+            <h1>把冗长链接，<br><span>缩成一句话。</span></h1>
+            <p class="hero-copy">粘贴你的链接，一键生成更简洁、更容易分享的短网址。</p>
+        </section>
+
+        <section class="creator-card" aria-labelledby="creatorTitle">
+            <div class="card-heading">
+                <div>
+                    <p class="section-kicker">新建短链</p>
+                    <h2 id="creatorTitle">今天要分享什么？</h2>
+                </div>
+                <span class="step-number">01</span>
+            </div>
+
+            <form id="shortLinkForm">
+                <label for="originalUrl">原始链接</label>
+                <div class="url-row">
+                    <input id="originalUrl" name="originalUrl" type="url"
+                           placeholder="https://example.com/very/long/link" required autocomplete="url">
+                    <button class="primary-button" id="submitButton" type="submit">
+                        <span>生成短链</span><span aria-hidden="true">↗</span>
+                    </button>
+                </div>
+
+                <div class="optional-fields">
+                    <div class="field-group">
+                        <label for="title">标题 <span>可选</span></label>
+                        <input id="title" name="title" type="text" maxlength="255" placeholder="给链接起个名字">
+                    </div>
+                    <div class="field-group">
+                        <label for="expireTime">过期时间 <span>可选</span></label>
+                        <input id="expireTime" name="expireTime" type="datetime-local">
+                    </div>
+                </div>
+            </form>
+
+            <div class="result-panel" id="resultPanel" hidden>
+                <div>
+                    <p>短链已生成</p>
+                    <a id="resultLink" href="#" target="_blank" rel="noopener"></a>
+                </div>
+                <button class="copy-button" id="copyResult" type="button">复制链接</button>
+            </div>
+        </section>
+
+        <section class="links-section" aria-labelledby="linksTitle">
+            <div class="section-header">
+                <div>
+                    <p class="section-kicker">链接管理</p>
+                    <h2 id="linksTitle">最近创建</h2>
+                </div>
+                <button class="text-button" id="refreshButton" type="button">刷新列表 ↻</button>
+            </div>
+
+            <div class="links-list" id="linksList" aria-live="polite">
+                <div class="empty-state">正在加载短链…</div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <span>SHORT LINK SERVICE</span>
+        <span>本地运行 · 数据由你掌控</span>
+    </footer>
+</div>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="/app.js" defer></script>
+</body>
+</html>
