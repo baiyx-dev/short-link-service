@@ -11,6 +11,7 @@
 - 访问日志：记录访问 IP、User-Agent、Referer
 - 缓存加速：Redis 缓存短链映射，降低数据库压力
 - 用户模块：支持基础注册与登录接口
+- Web 管理页：支持创建、复制、访问和查看短链，适配桌面端与移动端
 
 ## 技术栈
 
@@ -32,6 +33,8 @@ src/main/java/com/example/shortlink
 ├── dto          # 请求/响应 DTO
 ├── config       # 配置类（如 Redis）
 └── utils        # 工具类（短码生成等）
+src/main/resources/static  # 原生 HTML/CSS/JavaScript 管理页
+database/schema.sql        # MySQL 初始化脚本
 ```
 
 ## 快速开始
@@ -45,12 +48,29 @@ src/main/java/com/example/shortlink
 
 ### 2. 配置数据库和 Redis
 
-修改 `src/main/resources/application.properties` 中的配置项：
+先执行数据库初始化脚本：
+
+```bash
+mysql -u root -p < database/schema.sql
+```
+
+通过环境变量提供数据库账号和密码：
 
 ```properties
-spring.datasource.url=jdbc:mysql://localhost:3306/short_link_db?useSSL=false&serverTimezone=Asia/Shanghai&characterEncoding=utf8
+DB_USERNAME=root
+DB_PASSWORD=your_password
+```
+
+本地开发也可以在项目根目录创建不会被 Git 提交的 `application-local.properties`：
+
+```properties
 spring.datasource.username=root
 spring.datasource.password=your_password
+```
+
+Redis 默认连接本机 `6379` 端口，也可以修改 `src/main/resources/application.properties`：
+
+```properties
 
 spring.redis.host=localhost
 spring.redis.port=6379
@@ -64,6 +84,8 @@ mvn clean spring-boot:run
 ```
 
 默认启动端口：`8080`
+
+浏览器访问：`http://localhost:8080`
 
 ### 4. 健康检查
 

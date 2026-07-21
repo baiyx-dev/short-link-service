@@ -36,7 +36,7 @@ public class ShortLinkController {
      * GET /{code}
      * 例如: http://localhost:8080/abc123
      */
-    @GetMapping("/{code}")
+    @GetMapping("/{code:[A-Za-z0-9]{6}}")
     public void redirect(@PathVariable String code, HttpServletResponse response) throws IOException {
         String originalUrl = shortLinkService.getOriginalUrlAndIncrementCount(code);
         if (originalUrl == null) {
